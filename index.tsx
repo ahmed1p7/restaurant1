@@ -14,7 +14,9 @@ root.render(
   </React.StrictMode>
 );
 
-if ('serviceWorker' in navigator) {
+// Only register the service worker when running on a real http(s) origin.
+// Capacitor serves the app from file:// or capacitor:// where SW cannot register.
+if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
   window.addEventListener('load', () => {
     const swUrl = `${location.origin}/service-worker.js`;
     navigator.serviceWorker.register(swUrl)

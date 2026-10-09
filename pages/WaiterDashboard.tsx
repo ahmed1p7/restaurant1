@@ -128,8 +128,8 @@ const WaiterDashboard: React.FC = () => {
                     onChange={(e) => setResData({...resData, tableId: e.target.value})}
                 >
                     <option value="">-- {t.search} --</option>
-                    {tables.filter(t => t.status === TableStatus.AVAILABLE).map(t => (
-                        <option key={t.id} value={t.id}>{t.table} {t.id} ({t.capacity}: {t.capacity})</option>
+                    {tables.filter(tbl => tbl.status === TableStatus.AVAILABLE).map(tbl => (
+                        <option key={tbl.id} value={tbl.id}>{t.table} {tbl.id} ({t.capacity}: {tbl.capacity})</option>
                     ))}
                 </select>
               </div>
